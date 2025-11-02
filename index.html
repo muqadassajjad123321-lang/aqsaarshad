@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PinkEstate - Premium Properties</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --baby-pink: #f8c8dc;
+            --dark-pink: #f4a6c6;
+            --black: #121212;
+            --dark-gray: #1e1e1e;
+            --light-gray: #2a2a2a;
+        }
+
+        body {
+            background-color: var(--black);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            color: var(--baby-pink) !important;
+            font-weight: bold;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            color: white !important;
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            color: white !important;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--baby-pink) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--baby-pink);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-pink {
+            background-color: var(--baby-pink);
+            color: var(--black);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-pink:hover {
+            background-color: var(--dark-pink);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(248, 200, 220, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(18, 18, 18, 0.8), rgba(18, 18, 18, 0.9)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--baby-pink), white);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #ccc;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .search-box {
+            background-color: var(--dark-gray);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--baby-pink);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: var(--baby-pink);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Property Cards */
+        .property-card {
+            background-color: var(--dark-gray);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            margin-bottom: 30px;
+            height: 100%;
+            border: 1px solid #333;
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(248, 200, 220, 0.2);
+            border-color: var(--baby-pink);
+        }
+
+        .property-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--baby-pink);
+            color: var(--black);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .property-content {
+            padding: 20px;
+        }
+
+        .property-price {
+            color: var(--baby-pink);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .property-features {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+            padding: 10px 0;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature i {
+            color: var(--baby-pink);
+            margin-bottom: 5px;
+        }
+
+        /* About Section */
+        .about-content {
+            background-color: var(--dark-gray);
+            border-radius: 15px;
+            padding: 40px;
+            border-left: 5px solid var(--baby-pink);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.9)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--baby-pink);
+            margin-bottom: 10px;
+        }
+
+        /* Agents Section */
+        .agent-card {
+            background-color: var(--dark-gray);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+            border: 1px solid #333;
+        }
+
+        .agent-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(248, 200, 220, 0.15);
+            border-color: var(--baby-pink);
+        }
+
+        .agent-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 3px solid var(--baby-pink);
+        }
+
+        /* Testimonials */
+        .testimonial-card {
+            background-color: var(--dark-gray);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 15px;
+            border-left: 5px solid var(--baby-pink);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .client-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            padding: 60px 0 20px;
+        }
+
+        .footer-heading {
+            color: var(--baby-pink);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--baby-pink);
+            color: var(--black);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin: 0 10px 10px 0;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px);
+            background-color: white;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #ccc;
+            margin-bottom: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--baby-pink);
+            padding-left: 5px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Pulse Animation */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .property-features {
+                flex-wrap: wrap;
+            }
+
+            .feature {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-home me-2"></i>Aqsa Real Estate</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#properties">Properties</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a class="nav-link btn btn-pink" href="#"><i class="fas fa-search me-1"></i> Search</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1>Find Your Dream Property With Us</h1>
+                        <p>Discover the perfect home from our exclusive collection of premium properties. We make your
+                            dream home a reality.</p>
+                        <button class="btn btn-pink pulse">Explore Properties <i
+                                class="fas fa-arrow-right ms-2"></i></button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section class="section" id="properties">
+        <div class="container">
+            <h2 class="section-title">Featured Properties</h2>
+            <div class="row">
+                <!-- Property 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="property-card animate-on-scroll">
+                        <div class="property-img"
+                            style="background-image: url('../aqsa/imgs/second\ img.jpg');">
+                            <div class="property-badge">For Sale</div>
+                        </div>
+                        <div class="property-content">
+                            <h4>Luxury Villa with Ocean View</h4>
+                            <p class="text-muted"><i class="fas fa-map-marker-alt me-1"></i> Miami Beach, FL</p>
+                            <div class="property-price">$1,250,000</div>
+                            <p>Beautiful modern villa with panoramic ocean views, private pool, and spacious interiors.
+                            </p>
+                            <div class="property-features">
+                                <div class="feature">
+                                    <i class="fas fa-bed"></i>
+                                    <div>4 Beds</div>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-bath"></i>
+                                    <div>3 Baths</div>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-ruler-combined"></i>
+                                    <div>3200 SqFt</div>
+                                </div>
+                            </div>
+                            <button class="btn btn-pink w-100">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="property-card animate-on-scroll">
+                        <div class="property-img"
+                            style="background-image: url('./imgs/eight\ img.jpg');">
+                            <div class="property-badge" style="background-color: #4CAF50;">For Sale</div>
+                        </div>
+                        <div class="property-content">
+                            <h4>Modern Downtown Apartment</h4>
+                            <p class="text-muted"><i class="fas fa-map-marker-alt me-1"></i> New York, NY</p>
+                            <div class="property-price">$3,500/mo</div>
+                            <p>Stylish apartment in the heart of downtown with modern amenities and stunning city views.
+                            </p>
+                            <div class="property-features">
+                                <div class="feature">
+                                    <i class="fas fa-bed"></i>
+                                    <div>2 Beds</div>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-bath"></i>
+                                    <div>2 Baths</div>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-ruler-combined"></i>
+                                    <div>1200 SqFt</div>
+                                </div>
+                            </div>
+                            <button class="btn btn-pink w-100">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="property-card animate-on-scroll">
+                        <div class="property-img"
+                            style="background-image: url('./imgs/third\ img.jpg');">
+                            <div class="property-badge">For Sale</div>
+                        </div>
+                        <div class="property-content">
+                            <h4>Suburban Family Home</h4>
+                            <p class="text-muted"><i class="fas fa-map-marker-alt me-1"></i> Austin, TX</p>
+                            <div class="property-price">$750,000</div>
+                            <p>Spacious family home in a quiet neighborhood with large backyard and modern kitchen.</p>
+                            <div class="property-features">
+                                <div class="feature">
+                                    <i class="fas fa-bed"></i>
+                                    <div>5 Beds</div>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-bath"></i>
+                                    <div>3.5 Baths</div>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-ruler-combined"></i>
+                                    <div>2800 SqFt</div>
+                                </div>
+                            </div>
+                            <button class="btn btn-pink w-100">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn btn-outline-light">View All Properties <i
+                        class="fas fa-arrow-right ms-2"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about" style="background-color: var(--dark-gray);">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4">
+                    <h2 class="section-title text-start">About PinkEstate</h2>
+                    <div class="about-content">
+                        <p>PinkEstate is a premier real estate agency specializing in luxury properties and exceptional
+                            customer service. With over 15 years of experience, we've helped thousands of clients find
+                            their dream homes.</p>
+                        <p>Our team of dedicated professionals understands that buying or selling a property is one of
+                            the most important decisions you'll make. That's why we're committed to providing
+                            personalized service and expert guidance every step of the way.</p>
+                        <ul class="mt-4">
+                            <li>15+ Years of Real Estate Experience</li>
+                            <li>500+ Happy Clients Served</li>
+                            <li>$2B+ in Properties Sold</li>
+                            <li>Award-Winning Customer Service</li>
+                        </ul>
+                        <button class="btn btn-pink mt-3">Learn More About Us</button>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-6 mb-4">
+                            <div class="property-card animate-on-scroll">
+                                <div class="property-img"
+                                    style="background-image: url('./imgs/fourth\ img.jpg'); height: 200px;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-4">
+                            <div class="property-card animate-on-scroll">
+                                <div class="property-img"
+                                    style="background-image: url('./imgs/five\ img.jpg'); height: 200px;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="property-card animate-on-scroll">
+                                <div class="property-img"
+                                    style="background-image: url('./imgs/six\ img.jpg'); height: 200px;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="property-card animate-on-scroll">
+                                <div class="property-img"
+                                    style="background-image: url('./imgs/seven\ img.jpg'); height: 200px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section stats-section">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-box animate-on-scroll">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Properties Sold</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-box animate-on-scroll">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-box animate-on-scroll">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Expert Agents</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-box animate-on-scroll">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Customer Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card animate-on-scroll">
+                        <div class="card-body p-5">
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <input type="text" class="form-control" placeholder="Your Name "
+                                            style="background-color: var(--white-gray); border: 1px solid #e87e7e; color: rgb(255, 255, 255);">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <input type="email" class="form-control" placeholder="Your Email"
+                                            style="background-color: var(--white-gray); border: 1px solid #e87e7e; color: white;">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <input type="text" class="form-control" placeholder="Subject"
+                                        style="background-color: var(--white-gray); border: 1px solid #e87e7e; color: white;">
+                                </div>
+                                <div class="mb-3">
+                                    <textarea class="form-control" rows="5" placeholder="Your Message"
+                                        style="background-color: var(--white-gray); border: 1px solid #e87e7e; color: white;"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-pink">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="footer-heading"><i class="fas fa-home me-2"></i>PinkEstate</h4>
+                    <p>Your trusted partner in finding the perfect property. We specialize in luxury homes, commercial
+                        properties, and investment opportunities.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#properties">Properties</a>
+                        <a href="#about">About Us</a>
+                        <a href="#agents">Agents</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-heading">Property Types</h5>
+                    <div class="footer-links">
+                        <a href="#">Apartments</a>
+                        <a href="#">Villas</a>
+                        <a href="#">Commercial</a>
+                        <a href="#">Luxury Homes</a>
+                        <a href="#">Land</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="footer-heading">Contact Info</h5>
+                    <div class="footer-links">
+                        <p><i class="fas fa-map-marker-alt me-2"></i>Lodhran , Pakistan</p>
+                        <p><i class="fas fa-phone me-2"></i>+92 308 8739638</p>
+                        <p><i class="fas fa-envelope me-2"></i>aqsaaarshad235@gmail.com</p>
+                        <p><i class="fas fa-clock me-2"></i>All Time Here</p>
+                    </div>
+                </div>
+            </div>
+            <hr style="border-color: #444;">
+            <div class="text-center pt-3">
+                <p>&copy; 2023 PinkEstate. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'rgba(18, 18, 18, 0.98)';
+                navbar.style.padding = '10px 0';
+            } else {
+                navbar.style.backgroundColor = 'rgba(18, 18, 18, 0.95)';
+                navbar.style.padding = '15px 0';
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animation on scroll
+        function checkScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll);
+
+        // Add hover effect to property cards
+        document.querySelectorAll('.property-card').forEach(card => {
+            card.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateY(-10px)';
+            });
+
+            card.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+
+</html>
